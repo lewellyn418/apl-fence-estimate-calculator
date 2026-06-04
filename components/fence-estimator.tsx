@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Ruler, Fence, ChevronDown, CheckCircle2, Info } from "lucide-react";
+import { Ruler, Fence, ChevronDown, CheckCircle2, Info } from "lucide-react";
 
 type Estimate = {
   feet: number;
@@ -93,23 +93,6 @@ export default function FenceEstimator() {
           </div>
 
           <form onSubmit={calculateEstimate} className="p-6 space-y-6">
-            {/* Address */}
-            <div>
-              <label htmlFor="address" className="block text-sm font-semibold text-foreground mb-1">
-                <span className="flex items-center gap-1.5">
-                  <MapPin size={14} className="text-primary" />
-                  Property Address <span className="text-muted-foreground font-normal">(optional)</span>
-                </span>
-              </label>
-              <input
-                id="address"
-                type="text"
-                name="address"
-                placeholder="123 Main St, City, State"
-                className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition"
-              />
-            </div>
-
             {/* Fence Length */}
             <div>
               <label htmlFor="feet" className="block text-sm font-semibold text-foreground mb-1">
