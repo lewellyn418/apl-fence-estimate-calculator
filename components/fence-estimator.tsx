@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Ruler, Gate, ChevronDown, CheckCircle2, Info } from "lucide-react";
+import { MapPin, Ruler, Fence, ChevronDown, CheckCircle2, Info } from "lucide-react";
 
 type Estimate = {
   feet: number;
@@ -72,7 +72,7 @@ export default function FenceEstimator() {
       {/* Header */}
       <header className="max-w-2xl mx-auto mb-8 text-center">
         <div className="inline-flex items-center gap-2 bg-primary/10 text-primary text-sm font-semibold px-3 py-1 rounded-full mb-4">
-          <Gate size={14} />
+          <Fence size={14} />
           <span>Free Instant Estimate</span>
         </div>
         <h1 className="text-3xl font-bold text-foreground text-balance leading-tight mb-2">
