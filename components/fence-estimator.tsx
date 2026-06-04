@@ -193,7 +193,7 @@ export default function FenceEstimator() {
             <div>
               <label htmlFor="gates" className="block text-sm font-semibold text-foreground mb-1">
                 <span className="flex items-center gap-1.5">
-                  <Gate size={14} className="text-primary" />
+                  <Fence size={14} className="text-primary" />
                   Number of Gates
                   <span className="text-muted-foreground font-normal text-xs ml-1">($250 each)</span>
                 </span>
