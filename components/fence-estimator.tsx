@@ -41,6 +41,9 @@ export default function FenceEstimator() {
   const [supervisors, setSupervisors] = useState(0);
   const [specialists, setSpecialists] = useState(0);
   const [general, setGeneral] = useState(0);
+  const [supervisorRate, setSupervisorRate] = useState(75);
+  const [specialistRate, setSpecialistRate] = useState(50);
+  const [generalRate, setGeneralRate] = useState(30);
   const [error, setError] = useState("");
 
   const calculateEstimate = (e: React.FormEvent<HTMLFormElement>) => {
@@ -62,7 +65,7 @@ export default function FenceEstimator() {
     }
 
     const gateCost = gates * 250;
-    const laborCost = supervisors * 500 + specialists * 350 + general * 200;
+    const laborCost = supervisors * supervisorRate + specialists * specialistRate + general * generalRate;
     const total = feet * typeCost * heightFactor + gateCost + laborCost;
 
     setEstimate({
@@ -218,52 +221,82 @@ export default function FenceEstimator() {
             <div className="border-t border-border pt-6">
               <label className="block text-sm font-semibold text-foreground mb-4 flex items-center gap-1.5">
                 <Users size={14} className="text-primary" />
-                Crew Members
+                Crew Members & Hourly Rates
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {/* Supervisors */}
                 <div>
-                  <label htmlFor="supervisors" className="block text-xs font-semibold text-foreground mb-2">
+                  <label htmlFor="supervisors" className="block text-xs font-semibold text-foreground mb-1">
                     Supervisors
-                    <span className="text-muted-foreground font-normal text-xs ml-1">$500/day</span>
                   </label>
                   <input
+                    type="number"
+                    id="supervisors"
+                    value={supervisors}
+                    onChange={(e) => setSupervisors(Math.max(0, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 mb-2"
+                    placeholder="0"
+                  />
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground">$/hr:</span>
+                    <input
                       type="number"
-                      id="supervisors"
-                      value={supervisors}
-                      onChange={(e) => setSupervisors(Math.max(0, Number(e.target.value)))}
-                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      value={supervisorRate}
+                      onChange={(e) => setSupervisorRate(Math.max(0, Number(e.target.value)))}
+                      className="flex-1 rounded-lg border border-border bg-background px-2 py-1 text-center text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="75"
                     />
+                  </div>
                 </div>
 
                 {/* Specialists */}
                 <div>
-                  <label htmlFor="specialists" className="block text-xs font-semibold text-foreground mb-2">
+                  <label htmlFor="specialists" className="block text-xs font-semibold text-foreground mb-1">
                     Specialists
-                    <span className="text-muted-foreground font-normal text-xs ml-1">$350/day</span>
                   </label>
                   <input
+                    type="number"
+                    id="specialists"
+                    value={specialists}
+                    onChange={(e) => setSpecialists(Math.max(0, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 mb-2"
+                    placeholder="0"
+                  />
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground">$/hr:</span>
+                    <input
                       type="number"
-                      id="specialists"
-                      value={specialists}
-                      onChange={(e) => setSpecialists(Math.max(0, Number(e.target.value)))}
-                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      value={specialistRate}
+                      onChange={(e) => setSpecialistRate(Math.max(0, Number(e.target.value)))}
+                      className="flex-1 rounded-lg border border-border bg-background px-2 py-1 text-center text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="50"
                     />
+                  </div>
                 </div>
 
                 {/* General Laborers */}
                 <div>
-                  <label htmlFor="general" className="block text-xs font-semibold text-foreground mb-2">
+                  <label htmlFor="general" className="block text-xs font-semibold text-foreground mb-1">
                     General Labor
-                    <span className="text-muted-foreground font-normal text-xs ml-1">$200/day</span>
                   </label>
                   <input
+                    type="number"
+                    id="general"
+                    value={general}
+                    onChange={(e) => setGeneral(Math.max(0, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 mb-2"
+                    placeholder="0"
+                  />
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground">$/hr:</span>
+                    <input
                       type="number"
-                      id="general"
-                      value={general}
-                      onChange={(e) => setGeneral(Math.max(0, Number(e.target.value)))}
-                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      value={generalRate}
+                      onChange={(e) => setGeneralRate(Math.max(0, Number(e.target.value)))}
+                      className="flex-1 rounded-lg border border-border bg-background px-2 py-1 text-center text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="30"
                     />
+                  </div>
                 </div>
               </div>
             </div>
@@ -323,25 +356,25 @@ export default function FenceEstimator() {
                   <>
                     {estimate.supervisors > 0 && (
                       <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">{estimate.supervisors} Supervisor{estimate.supervisors === 1 ? "" : "s"}</span>
-                        <span className="font-medium text-foreground">${(estimate.supervisors * 500).toLocaleString()}</span>
+                        <span className="text-muted-foreground">{estimate.supervisors} Supervisor{estimate.supervisors === 1 ? "" : "s"} @ ${supervisorRate}/hr</span>
+                        <span className="font-medium text-foreground">${(estimate.supervisors * supervisorRate).toLocaleString()}</span>
                       </div>
                     )}
                     {estimate.specialists > 0 && (
                       <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">{estimate.specialists} Specialist{estimate.specialists === 1 ? "" : "s"}</span>
-                        <span className="font-medium text-foreground">${(estimate.specialists * 350).toLocaleString()}</span>
+                        <span className="text-muted-foreground">{estimate.specialists} Specialist{estimate.specialists === 1 ? "" : "s"} @ ${specialistRate}/hr</span>
+                        <span className="font-medium text-foreground">${(estimate.specialists * specialistRate).toLocaleString()}</span>
                       </div>
                     )}
                     {estimate.general > 0 && (
                       <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">{estimate.general} General Laborer{estimate.general === 1 ? "" : "s"}</span>
-                        <span className="font-medium text-foreground">${(estimate.general * 200).toLocaleString()}</span>
+                        <span className="text-muted-foreground">{estimate.general} General Laborer{estimate.general === 1 ? "" : "s"} @ ${generalRate}/hr</span>
+                        <span className="font-medium text-foreground">${(estimate.general * generalRate).toLocaleString()}</span>
                       </div>
                     )}
                     <div className="border-t border-border/50 pt-2 flex justify-between items-center text-sm font-semibold">
                       <span className="text-foreground">Labor Total</span>
-                      <span className="text-foreground">${(estimate.supervisors * 500 + estimate.specialists * 350 + estimate.general * 200).toLocaleString()}</span>
+                      <span className="text-foreground">${(estimate.supervisors * supervisorRate + estimate.specialists * specialistRate + estimate.general * generalRate).toLocaleString()}</span>
                     </div>
                   </>
                 )}
