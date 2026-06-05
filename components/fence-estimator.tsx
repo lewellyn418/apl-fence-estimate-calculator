@@ -227,29 +227,13 @@ export default function FenceEstimator() {
                     Supervisors
                     <span className="text-muted-foreground font-normal text-xs ml-1">$500/day</span>
                   </label>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSupervisors(Math.max(0, supervisors - 1))}
-                      className="w-10 h-10 rounded-lg border border-border bg-background hover:bg-secondary transition flex items-center justify-center font-semibold text-foreground"
-                    >
-                      −
-                    </button>
-                    <input
+                  <input
                       type="number"
                       id="supervisors"
                       value={supervisors}
                       onChange={(e) => setSupervisors(Math.max(0, Number(e.target.value)))}
-                      className="flex-1 rounded-lg border border-border bg-background px-2 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
-                    <button
-                      type="button"
-                      onClick={() => setSupervisors(supervisors + 1)}
-                      className="w-10 h-10 rounded-lg border border-border bg-background hover:bg-secondary transition flex items-center justify-center font-semibold text-foreground"
-                    >
-                      +
-                    </button>
-                  </div>
                 </div>
 
                 {/* Specialists */}
@@ -258,29 +242,13 @@ export default function FenceEstimator() {
                     Specialists
                     <span className="text-muted-foreground font-normal text-xs ml-1">$350/day</span>
                   </label>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSpecialists(Math.max(0, specialists - 1))}
-                      className="w-10 h-10 rounded-lg border border-border bg-background hover:bg-secondary transition flex items-center justify-center font-semibold text-foreground"
-                    >
-                      −
-                    </button>
-                    <input
+                  <input
                       type="number"
                       id="specialists"
                       value={specialists}
                       onChange={(e) => setSpecialists(Math.max(0, Number(e.target.value)))}
-                      className="flex-1 rounded-lg border border-border bg-background px-2 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
-                    <button
-                      type="button"
-                      onClick={() => setSpecialists(specialists + 1)}
-                      className="w-10 h-10 rounded-lg border border-border bg-background hover:bg-secondary transition flex items-center justify-center font-semibold text-foreground"
-                    >
-                      +
-                    </button>
-                  </div>
                 </div>
 
                 {/* General Laborers */}
@@ -289,29 +257,13 @@ export default function FenceEstimator() {
                     General Labor
                     <span className="text-muted-foreground font-normal text-xs ml-1">$200/day</span>
                   </label>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setGeneral(Math.max(0, general - 1))}
-                      className="w-10 h-10 rounded-lg border border-border bg-background hover:bg-secondary transition flex items-center justify-center font-semibold text-foreground"
-                    >
-                      −
-                    </button>
-                    <input
+                  <input
                       type="number"
                       id="general"
                       value={general}
                       onChange={(e) => setGeneral(Math.max(0, Number(e.target.value)))}
-                      className="flex-1 rounded-lg border border-border bg-background px-2 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
-                    <button
-                      type="button"
-                      onClick={() => setGeneral(general + 1)}
-                      className="w-10 h-10 rounded-lg border border-border bg-background hover:bg-secondary transition flex items-center justify-center font-semibold text-foreground"
-                    >
-                      +
-                    </button>
-                  </div>
                 </div>
               </div>
             </div>
