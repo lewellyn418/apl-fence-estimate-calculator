@@ -44,6 +44,7 @@ export default function FenceEstimator() {
   const [supervisorRate, setSupervisorRate] = useState(75);
   const [specialistRate, setSpecialistRate] = useState(50);
   const [generalRate, setGeneralRate] = useState(30);
+  const [hoursWorked, setHoursWorked] = useState(8);
   const [error, setError] = useState("");
 
   const calculateEstimate = (e: React.FormEvent<HTMLFormElement>) => {
@@ -65,7 +66,7 @@ export default function FenceEstimator() {
     }
 
     const gateCost = gates * 250;
-    const laborCost = supervisors * supervisorRate + specialists * specialistRate + general * generalRate;
+    const laborCost = (supervisors * supervisorRate + specialists * specialistRate + general * generalRate) * hoursWorked;
     const total = feet * typeCost * heightFactor + gateCost + laborCost;
 
     setEstimate({
@@ -223,7 +224,7 @@ export default function FenceEstimator() {
                 <Users size={14} className="text-primary" />
                 Crew Members & Hourly Rates
               </label>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-3 mb-4">
                 {/* Supervisors */}
                 <div>
                   <label htmlFor="supervisors" className="block text-xs font-semibold text-foreground mb-1">
@@ -299,6 +300,22 @@ export default function FenceEstimator() {
                   </div>
                 </div>
               </div>
+
+              {/* Hours Worked */}
+              <div>
+                <label htmlFor="hours" className="block text-sm font-semibold text-foreground mb-2">
+                  Hours Worked
+                </label>
+                <input
+                  type="number"
+                  id="hours"
+                  value={hoursWorked}
+                  onChange={(e) => setHoursWorked(Math.max(0, Number(e.target.value)))}
+                  className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  placeholder="8"
+                  min={0}
+                />
+              </div>
             </div>
 
             <button
@@ -356,25 +373,25 @@ export default function FenceEstimator() {
                   <>
                     {estimate.supervisors > 0 && (
                       <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">{estimate.supervisors} Supervisor{estimate.supervisors === 1 ? "" : "s"} @ ${supervisorRate}/hr</span>
-                        <span className="font-medium text-foreground">${(estimate.supervisors * supervisorRate).toLocaleString()}</span>
+                        <span className="text-muted-foreground">{estimate.supervisors} Supervisor{estimate.supervisors === 1 ? "" : "s"} @ ${supervisorRate}/hr × {hoursWorked}h</span>
+                        <span className="font-medium text-foreground">${(estimate.supervisors * supervisorRate * hoursWorked).toLocaleString()}</span>
                       </div>
                     )}
                     {estimate.specialists > 0 && (
                       <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">{estimate.specialists} Specialist{estimate.specialists === 1 ? "" : "s"} @ ${specialistRate}/hr</span>
-                        <span className="font-medium text-foreground">${(estimate.specialists * specialistRate).toLocaleString()}</span>
+                        <span className="text-muted-foreground">{estimate.specialists} Specialist{estimate.specialists === 1 ? "" : "s"} @ ${specialistRate}/hr × {hoursWorked}h</span>
+                        <span className="font-medium text-foreground">${(estimate.specialists * specialistRate * hoursWorked).toLocaleString()}</span>
                       </div>
                     )}
                     {estimate.general > 0 && (
                       <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">{estimate.general} General Laborer{estimate.general === 1 ? "" : "s"} @ ${generalRate}/hr</span>
-                        <span className="font-medium text-foreground">${(estimate.general * generalRate).toLocaleString()}</span>
+                        <span className="text-muted-foreground">{estimate.general} General Laborer{estimate.general === 1 ? "" : "s"} @ ${generalRate}/hr × {hoursWorked}h</span>
+                        <span className="font-medium text-foreground">${(estimate.general * generalRate * hoursWorked).toLocaleString()}</span>
                       </div>
                     )}
                     <div className="border-t border-border/50 pt-2 flex justify-between items-center text-sm font-semibold">
                       <span className="text-foreground">Labor Total</span>
-                      <span className="text-foreground">${(estimate.supervisors * supervisorRate + estimate.specialists * specialistRate + estimate.general * generalRate).toLocaleString()}</span>
+                      <span className="text-foreground">${(estimate.supervisors * supervisorRate * hoursWorked + estimate.specialists * specialistRate * hoursWorked + estimate.general * generalRate * hoursWorked).toLocaleString()}</span>
                     </div>
                   </>
                 )}
