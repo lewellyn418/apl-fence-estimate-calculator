@@ -345,6 +345,7 @@ export default function FenceEstimator() {
                     </div>
                   </>
                 )}
+              </div>
 
               {/* Price range */}
               <div className="bg-primary/8 rounded-xl px-6 py-5 text-center">
