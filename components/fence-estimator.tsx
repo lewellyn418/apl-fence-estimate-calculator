@@ -404,6 +404,7 @@ export default function FenceEstimator() {
                   </div>
                 </div>
               </div>
+            </div>
 
             <button
               type="submit"
