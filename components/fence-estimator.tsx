@@ -11,6 +11,8 @@ type Estimate = {
   supervisors: number;
   specialists: number;
   general: number;
+  posts: number;
+  concrete: number;
   low: number;
   high: number;
 };
@@ -45,6 +47,10 @@ export default function FenceEstimator() {
   const [specialistRate, setSpecialistRate] = useState(50);
   const [generalRate, setGeneralRate] = useState(30);
   const [hoursWorked, setHoursWorked] = useState(8);
+  const [posts, setPosts] = useState(0);
+  const [postPrice, setPostPrice] = useState(15);
+  const [concrete, setConcrete] = useState(0);
+  const [concretePrice, setConcretePrice] = useState(8);
   const [error, setError] = useState("");
 
   const calculateEstimate = (e: React.FormEvent<HTMLFormElement>) => {
@@ -67,7 +73,8 @@ export default function FenceEstimator() {
 
     const gateCost = gates * 250;
     const laborCost = (supervisors * supervisorRate + specialists * specialistRate + general * generalRate) * hoursWorked;
-    const total = feet * typeCost * heightFactor + gateCost + laborCost;
+    const materialsCost = posts * postPrice + concrete * concretePrice;
+    const total = feet * typeCost * heightFactor + gateCost + laborCost + materialsCost;
 
     setEstimate({
       feet,
@@ -77,6 +84,8 @@ export default function FenceEstimator() {
       supervisors,
       specialists,
       general,
+      posts,
+      concrete,
       low: Math.round(total),
       high: Math.round(total * 1.15),
     });
@@ -330,6 +339,72 @@ export default function FenceEstimator() {
               </div>
             </div>
 
+            {/* Materials Section */}
+            <div className="border-t border-border pt-6">
+              <label className="block text-sm font-semibold text-foreground mb-4 flex items-center gap-1.5">
+                <Fence size={14} className="text-primary" />
+                Materials & Supplies
+              </label>
+              <div className="space-y-3">
+                {/* Fence Posts */}
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <label htmlFor="posts" className="block text-xs font-semibold text-foreground mb-1">
+                      Fence Posts
+                    </label>
+                    <input
+                      type="number"
+                      id="posts"
+                      value={posts}
+                      onChange={(e) => setPosts(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Price Each
+                    </label>
+                    <input
+                      type="number"
+                      value={postPrice}
+                      onChange={(e) => setPostPrice(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="15"
+                    />
+                  </div>
+                </div>
+
+                {/* Concrete Bags */}
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <label htmlFor="concrete" className="block text-xs font-semibold text-foreground mb-1">
+                      Concrete Bags
+                    </label>
+                    <input
+                      type="number"
+                      id="concrete"
+                      value={concrete}
+                      onChange={(e) => setConcrete(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Price per Bag
+                    </label>
+                    <input
+                      type="number"
+                      value={concretePrice}
+                      onChange={(e) => setConcretePrice(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="8"
+                    />
+                  </div>
+                </div>
+              </div>
+
             <button
               type="submit"
               className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-lg py-3 px-6 text-sm transition-all active:scale-[0.99]"
@@ -376,11 +451,29 @@ export default function FenceEstimator() {
               <div className="space-y-2 bg-secondary/30 rounded-lg p-4">
                 <p className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">Cost Breakdown</p>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-muted-foreground">Materials (fence + gates)</span>
+                  <span className="text-muted-foreground">Fence Material (${Number(selectedType)}/ft × {Number(selectedHeight).toFixed(2)} height)</span>
                   <span className="font-medium text-foreground">
-                    ${(estimate.feet * Number(selectedType) * Number(selectedHeight) + estimate.gates * 250).toLocaleString()}
+                    ${(estimate.feet * Number(selectedType) * Number(selectedHeight)).toLocaleString()}
                   </span>
                 </div>
+                {estimate.gates > 0 && (
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Gates ({estimate.gates} × $250)</span>
+                    <span className="font-medium text-foreground">${(estimate.gates * 250).toLocaleString()}</span>
+                  </div>
+                )}
+                {estimate.posts > 0 && (
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Fence Posts ({estimate.posts} × ${postPrice})</span>
+                    <span className="font-medium text-foreground">${(estimate.posts * postPrice).toLocaleString()}</span>
+                  </div>
+                )}
+                {estimate.concrete > 0 && (
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Concrete Bags ({estimate.concrete} × ${concretePrice})</span>
+                    <span className="font-medium text-foreground">${(estimate.concrete * concretePrice).toLocaleString()}</span>
+                  </div>
+                )}
                 {(estimate.supervisors > 0 || estimate.specialists > 0 || estimate.general > 0) && (
                   <>
                     {estimate.supervisors > 0 && (
