@@ -224,77 +224,89 @@ export default function FenceEstimator() {
                 <Users size={14} className="text-primary" />
                 Crew Members & Hourly Rates
               </label>
-              <div className="grid grid-cols-3 gap-3 mb-4">
+              <div className="space-y-3 mb-4">
                 {/* Supervisors */}
-                <div>
-                  <label htmlFor="supervisors" className="block text-xs font-semibold text-foreground mb-1">
-                    Supervisors
-                  </label>
-                  <input
-                    type="number"
-                    id="supervisors"
-                    value={supervisors}
-                    onChange={(e) => setSupervisors(Math.max(0, Number(e.target.value)))}
-                    className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 mb-2"
-                    placeholder="0"
-                  />
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs text-muted-foreground">$/hr:</span>
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <label htmlFor="supervisors" className="block text-xs font-semibold text-foreground mb-1">
+                      Supervisors
+                    </label>
+                    <input
+                      type="number"
+                      id="supervisors"
+                      value={supervisors}
+                      onChange={(e) => setSupervisors(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Rate ($/hr)
+                    </label>
                     <input
                       type="number"
                       value={supervisorRate}
                       onChange={(e) => setSupervisorRate(Math.max(0, Number(e.target.value)))}
-                      className="flex-1 rounded-lg border border-border bg-background px-2 py-1 text-center text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                       placeholder="75"
                     />
                   </div>
                 </div>
 
                 {/* Specialists */}
-                <div>
-                  <label htmlFor="specialists" className="block text-xs font-semibold text-foreground mb-1">
-                    Specialists
-                  </label>
-                  <input
-                    type="number"
-                    id="specialists"
-                    value={specialists}
-                    onChange={(e) => setSpecialists(Math.max(0, Number(e.target.value)))}
-                    className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 mb-2"
-                    placeholder="0"
-                  />
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs text-muted-foreground">$/hr:</span>
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <label htmlFor="specialists" className="block text-xs font-semibold text-foreground mb-1">
+                      Specialists
+                    </label>
+                    <input
+                      type="number"
+                      id="specialists"
+                      value={specialists}
+                      onChange={(e) => setSpecialists(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Rate ($/hr)
+                    </label>
                     <input
                       type="number"
                       value={specialistRate}
                       onChange={(e) => setSpecialistRate(Math.max(0, Number(e.target.value)))}
-                      className="flex-1 rounded-lg border border-border bg-background px-2 py-1 text-center text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                       placeholder="50"
                     />
                   </div>
                 </div>
 
                 {/* General Laborers */}
-                <div>
-                  <label htmlFor="general" className="block text-xs font-semibold text-foreground mb-1">
-                    General Labor
-                  </label>
-                  <input
-                    type="number"
-                    id="general"
-                    value={general}
-                    onChange={(e) => setGeneral(Math.max(0, Number(e.target.value)))}
-                    className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 mb-2"
-                    placeholder="0"
-                  />
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs text-muted-foreground">$/hr:</span>
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <label htmlFor="general" className="block text-xs font-semibold text-foreground mb-1">
+                      General Labor
+                    </label>
+                    <input
+                      type="number"
+                      id="general"
+                      value={general}
+                      onChange={(e) => setGeneral(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Rate ($/hr)
+                    </label>
                     <input
                       type="number"
                       value={generalRate}
                       onChange={(e) => setGeneralRate(Math.max(0, Number(e.target.value)))}
-                      className="flex-1 rounded-lg border border-border bg-background px-2 py-1 text-center text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                       placeholder="30"
                     />
                   </div>
