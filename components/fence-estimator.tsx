@@ -11,7 +11,8 @@ type Estimate = {
   supervisors: number;
   specialists: number;
   general: number;
-  posts: number;
+  posts4x4: number;
+  posts6x6: number;
   concrete: number;
   pickets: number;
   braces: number;
@@ -49,8 +50,10 @@ export default function FenceEstimator() {
   const [specialistRate, setSpecialistRate] = useState(50);
   const [generalRate, setGeneralRate] = useState(30);
   const [hoursWorked, setHoursWorked] = useState(8);
-  const [posts, setPosts] = useState(0);
-  const [postPrice, setPostPrice] = useState(15);
+  const [posts4x4, setPosts4x4] = useState(0);
+  const [posts4x4Price, setPosts4x4Price] = useState(12);
+  const [posts6x6, setPosts6x6] = useState(0);
+  const [posts6x6Price, setPosts6x6Price] = useState(18);
   const [concrete, setConcrete] = useState(0);
   const [concretePrice, setConcretePrice] = useState(8);
   const [pickets, setPickets] = useState(0);
@@ -79,7 +82,7 @@ export default function FenceEstimator() {
 
     const gateCost = gates * 250;
     const laborCost = (supervisors * supervisorRate + specialists * specialistRate + general * generalRate) * hoursWorked;
-    const materialsCost = posts * postPrice + concrete * concretePrice + pickets * picketPrice + braces * bracePrice;
+    const materialsCost = posts4x4 * posts4x4Price + posts6x6 * posts6x6Price + concrete * concretePrice + pickets * picketPrice + braces * bracePrice;
     const total = feet * typeCost * heightFactor + gateCost + laborCost + materialsCost;
 
     setEstimate({
@@ -90,7 +93,8 @@ export default function FenceEstimator() {
       supervisors,
       specialists,
       general,
-      posts,
+      posts4x4,
+      posts6x6,
       concrete,
       pickets,
       braces,
@@ -354,17 +358,17 @@ export default function FenceEstimator() {
                 Materials & Supplies
               </label>
               <div className="space-y-3">
-                {/* Fence Posts */}
+                {/* 4x4 Posts */}
                 <div className="flex items-end gap-2">
                   <div className="flex-1">
-                    <label htmlFor="posts" className="block text-xs font-semibold text-foreground mb-1">
-                      Fence Posts
+                    <label htmlFor="posts4x4" className="block text-xs font-semibold text-foreground mb-1">
+                      4x4 Posts
                     </label>
                     <input
                       type="number"
-                      id="posts"
-                      value={posts}
-                      onChange={(e) => setPosts(Math.max(0, Number(e.target.value)))}
+                      id="posts4x4"
+                      value={posts4x4}
+                      onChange={(e) => setPosts4x4(Math.max(0, Number(e.target.value)))}
                       className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                       placeholder="0"
                     />
@@ -375,10 +379,39 @@ export default function FenceEstimator() {
                     </label>
                     <input
                       type="number"
-                      value={postPrice}
-                      onChange={(e) => setPostPrice(Math.max(0, Number(e.target.value)))}
+                      value={posts4x4Price}
+                      onChange={(e) => setPosts4x4Price(Math.max(0, Number(e.target.value)))}
                       className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
-                      placeholder="15"
+                      placeholder="12"
+                    />
+                  </div>
+                </div>
+
+                {/* 6x6 Posts */}
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <label htmlFor="posts6x6" className="block text-xs font-semibold text-foreground mb-1">
+                      6x6 Posts
+                    </label>
+                    <input
+                      type="number"
+                      id="posts6x6"
+                      value={posts6x6}
+                      onChange={(e) => setPosts6x6(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Price Each
+                    </label>
+                    <input
+                      type="number"
+                      value={posts6x6Price}
+                      onChange={(e) => setPosts6x6Price(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="18"
                     />
                   </div>
                 </div>
@@ -529,10 +562,16 @@ export default function FenceEstimator() {
                     <span className="font-medium text-foreground">${(estimate.gates * 250).toLocaleString()}</span>
                   </div>
                 )}
-                {estimate.posts > 0 && (
+                {estimate.posts4x4 > 0 && (
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-muted-foreground">Fence Posts ({estimate.posts} × ${postPrice})</span>
-                    <span className="font-medium text-foreground">${(estimate.posts * postPrice).toLocaleString()}</span>
+                    <span className="text-muted-foreground">4x4 Posts ({estimate.posts4x4} × ${posts4x4Price})</span>
+                    <span className="font-medium text-foreground">${(estimate.posts4x4 * posts4x4Price).toLocaleString()}</span>
+                  </div>
+                )}
+                {estimate.posts6x6 > 0 && (
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">6x6 Posts ({estimate.posts6x6} × ${posts6x6Price})</span>
+                    <span className="font-medium text-foreground">${(estimate.posts6x6 * posts6x6Price).toLocaleString()}</span>
                   </div>
                 )}
                 {estimate.concrete > 0 && (
