@@ -16,6 +16,7 @@ type Estimate = {
   concrete: number;
   pickets: number;
   braces: number;
+  removal: number;
   low: number;
   high: number;
 };
@@ -60,6 +61,8 @@ export default function FenceEstimator() {
   const [picketPrice, setPicketPrice] = useState(3);
   const [braces, setBraces] = useState(0);
   const [bracePrice, setBracePrice] = useState(8);
+  const [removal, setRemoval] = useState(0);
+  const [removalPrice, setRemovalPrice] = useState(5);
   const [error, setError] = useState("");
 
   const calculateEstimate = (e: React.FormEvent<HTMLFormElement>) => {
@@ -83,7 +86,8 @@ export default function FenceEstimator() {
     const gateCost = gates * 250;
     const laborCost = (supervisors * supervisorRate + specialists * specialistRate + general * generalRate) * hoursWorked;
     const materialsCost = posts4x4 * posts4x4Price + posts6x6 * posts6x6Price + concrete * concretePrice + pickets * picketPrice + braces * bracePrice;
-    const total = feet * typeCost * heightFactor + gateCost + laborCost + materialsCost;
+    const removalCost = removal * removalPrice;
+    const total = feet * typeCost * heightFactor + gateCost + laborCost + materialsCost + removalCost;
 
     setEstimate({
       feet,
@@ -98,6 +102,7 @@ export default function FenceEstimator() {
       concrete,
       pickets,
       braces,
+      removal,
       low: Math.round(total),
       high: Math.round(total * 1.15),
     });
@@ -502,6 +507,35 @@ export default function FenceEstimator() {
                     />
                   </div>
                 </div>
+
+                {/* Fence Removal */}
+                <div className="flex items-end gap-2 border-t border-border/30 pt-3">
+                  <div className="flex-1">
+                    <label htmlFor="removal" className="block text-xs font-semibold text-foreground mb-1">
+                      Fence Removal (Linear Feet)
+                    </label>
+                    <input
+                      type="number"
+                      id="removal"
+                      value={removal}
+                      onChange={(e) => setRemoval(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Price per Ft
+                    </label>
+                    <input
+                      type="number"
+                      value={removalPrice}
+                      onChange={(e) => setRemovalPrice(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="5"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -590,6 +624,12 @@ export default function FenceEstimator() {
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-muted-foreground">Braces ({estimate.braces} × ${bracePrice})</span>
                     <span className="font-medium text-foreground">${(estimate.braces * bracePrice).toLocaleString()}</span>
+                  </div>
+                )}
+                {estimate.removal > 0 && (
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Fence Removal ({estimate.removal} ft × ${removalPrice}/ft)</span>
+                    <span className="font-medium text-foreground">${(estimate.removal * removalPrice).toLocaleString()}</span>
                   </div>
                 )}
                 {(estimate.supervisors > 0 || estimate.specialists > 0 || estimate.general > 0) && (
