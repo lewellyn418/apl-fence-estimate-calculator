@@ -16,7 +16,7 @@ type Estimate = {
   concrete: number;
   pickets: number;
   braces: number;
-  removal: number;
+  removalEnabled: boolean;
   low: number;
   high: number;
 };
@@ -61,8 +61,8 @@ export default function FenceEstimator() {
   const [picketPrice, setPicketPrice] = useState(3);
   const [braces, setBraces] = useState(0);
   const [bracePrice, setBracePrice] = useState(8);
-  const [removal, setRemoval] = useState(0);
-  const [removalPrice, setRemovalPrice] = useState(5);
+  const [removalEnabled, setRemovalEnabled] = useState(false);
+  const [removalPrice, setRemovalPrice] = useState(500);
   const [error, setError] = useState("");
 
   const calculateEstimate = (e: React.FormEvent<HTMLFormElement>) => {
@@ -86,7 +86,7 @@ export default function FenceEstimator() {
     const gateCost = gates * 250;
     const laborCost = (supervisors * supervisorRate + specialists * specialistRate + general * generalRate) * hoursWorked;
     const materialsCost = posts4x4 * posts4x4Price + posts6x6 * posts6x6Price + concrete * concretePrice + pickets * picketPrice + braces * bracePrice;
-    const removalCost = removal * removalPrice;
+    const removalCost = removalEnabled ? removalPrice : 0;
     const total = feet * typeCost * heightFactor + gateCost + laborCost + materialsCost + removalCost;
 
     setEstimate({
@@ -102,7 +102,7 @@ export default function FenceEstimator() {
       concrete,
       pickets,
       braces,
-      removal,
+      removalEnabled,
       low: Math.round(total),
       high: Math.round(total * 1.15),
     });
@@ -509,32 +509,36 @@ export default function FenceEstimator() {
                 </div>
 
                 {/* Fence Removal */}
-                <div className="flex items-end gap-2 border-t border-border/30 pt-3">
-                  <div className="flex-1">
-                    <label htmlFor="removal" className="block text-xs font-semibold text-foreground mb-1">
-                      Fence Removal (Linear Feet)
-                    </label>
+                <div className="border-t border-border/30 pt-3">
+                  <div className="flex items-center gap-2 mb-3">
                     <input
-                      type="number"
-                      id="removal"
-                      value={removal}
-                      onChange={(e) => setRemoval(Math.max(0, Number(e.target.value)))}
-                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
-                      placeholder="0"
+                      type="checkbox"
+                      id="removalEnabled"
+                      checked={removalEnabled}
+                      onChange={(e) => setRemovalEnabled(e.target.checked)}
+                      className="w-4 h-4 rounded border-border bg-background cursor-pointer"
                     />
-                  </div>
-                  <div className="flex-1">
-                    <label className="block text-xs font-semibold text-foreground mb-1">
-                      Price per Ft
+                    <label htmlFor="removalEnabled" className="text-sm font-semibold text-foreground cursor-pointer">
+                      Include Fence Removal
                     </label>
-                    <input
-                      type="number"
-                      value={removalPrice}
-                      onChange={(e) => setRemovalPrice(Math.max(0, Number(e.target.value)))}
-                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
-                      placeholder="5"
-                    />
                   </div>
+                  {removalEnabled && (
+                    <div>
+                      <label className="block text-xs font-semibold text-foreground mb-2">
+                        Removal Price
+                      </label>
+                      <div className="relative">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">$</span>
+                        <input
+                          type="number"
+                          value={removalPrice}
+                          onChange={(e) => setRemovalPrice(Math.max(0, Number(e.target.value)))}
+                          className="w-full rounded-lg border border-border bg-background px-3 py-2 pl-7 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                          placeholder="500"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -626,10 +630,10 @@ export default function FenceEstimator() {
                     <span className="font-medium text-foreground">${(estimate.braces * bracePrice).toLocaleString()}</span>
                   </div>
                 )}
-                {estimate.removal > 0 && (
+                {estimate.removalEnabled && (
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-muted-foreground">Fence Removal ({estimate.removal} ft × ${removalPrice}/ft)</span>
-                    <span className="font-medium text-foreground">${(estimate.removal * removalPrice).toLocaleString()}</span>
+                    <span className="text-muted-foreground">Fence Removal</span>
+                    <span className="font-medium text-foreground">${removalPrice.toLocaleString()}</span>
                   </div>
                 )}
                 {(estimate.supervisors > 0 || estimate.specialists > 0 || estimate.general > 0) && (
