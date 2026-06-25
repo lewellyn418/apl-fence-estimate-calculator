@@ -13,6 +13,8 @@ type Estimate = {
   general: number;
   posts: number;
   concrete: number;
+  pickets: number;
+  braces: number;
   low: number;
   high: number;
 };
@@ -51,6 +53,10 @@ export default function FenceEstimator() {
   const [postPrice, setPostPrice] = useState(15);
   const [concrete, setConcrete] = useState(0);
   const [concretePrice, setConcretePrice] = useState(8);
+  const [pickets, setPickets] = useState(0);
+  const [picketPrice, setPicketPrice] = useState(3);
+  const [braces, setBraces] = useState(0);
+  const [bracePrice, setBracePrice] = useState(8);
   const [error, setError] = useState("");
 
   const calculateEstimate = (e: React.FormEvent<HTMLFormElement>) => {
@@ -73,7 +79,7 @@ export default function FenceEstimator() {
 
     const gateCost = gates * 250;
     const laborCost = (supervisors * supervisorRate + specialists * specialistRate + general * generalRate) * hoursWorked;
-    const materialsCost = posts * postPrice + concrete * concretePrice;
+    const materialsCost = posts * postPrice + concrete * concretePrice + pickets * picketPrice + braces * bracePrice;
     const total = feet * typeCost * heightFactor + gateCost + laborCost + materialsCost;
 
     setEstimate({
@@ -86,6 +92,8 @@ export default function FenceEstimator() {
       general,
       posts,
       concrete,
+      pickets,
+      braces,
       low: Math.round(total),
       high: Math.round(total * 1.15),
     });
@@ -403,6 +411,64 @@ export default function FenceEstimator() {
                     />
                   </div>
                 </div>
+
+                {/* Pickets */}
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <label htmlFor="pickets" className="block text-xs font-semibold text-foreground mb-1">
+                      Pickets
+                    </label>
+                    <input
+                      type="number"
+                      id="pickets"
+                      value={pickets}
+                      onChange={(e) => setPickets(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Price Each
+                    </label>
+                    <input
+                      type="number"
+                      value={picketPrice}
+                      onChange={(e) => setPicketPrice(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="3"
+                    />
+                  </div>
+                </div>
+
+                {/* Braces */}
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <label htmlFor="braces" className="block text-xs font-semibold text-foreground mb-1">
+                      Braces
+                    </label>
+                    <input
+                      type="number"
+                      id="braces"
+                      value={braces}
+                      onChange={(e) => setBraces(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="block text-xs font-semibold text-foreground mb-1">
+                      Price Each
+                    </label>
+                    <input
+                      type="number"
+                      value={bracePrice}
+                      onChange={(e) => setBracePrice(Math.max(0, Number(e.target.value)))}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-center text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="8"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -473,6 +539,18 @@ export default function FenceEstimator() {
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-muted-foreground">Concrete Bags ({estimate.concrete} × ${concretePrice})</span>
                     <span className="font-medium text-foreground">${(estimate.concrete * concretePrice).toLocaleString()}</span>
+                  </div>
+                )}
+                {estimate.pickets > 0 && (
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Pickets ({estimate.pickets} × ${picketPrice})</span>
+                    <span className="font-medium text-foreground">${(estimate.pickets * picketPrice).toLocaleString()}</span>
+                  </div>
+                )}
+                {estimate.braces > 0 && (
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Braces ({estimate.braces} × ${bracePrice})</span>
+                    <span className="font-medium text-foreground">${(estimate.braces * bracePrice).toLocaleString()}</span>
                   </div>
                 )}
                 {(estimate.supervisors > 0 || estimate.specialists > 0 || estimate.general > 0) && (
