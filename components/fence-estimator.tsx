@@ -47,9 +47,9 @@ export default function FenceEstimator() {
   const [supervisors, setSupervisors] = useState(0);
   const [specialists, setSpecialists] = useState(0);
   const [general, setGeneral] = useState(0);
-  const [supervisorRate, setSupervisorRate] = useState(75);
-  const [specialistRate, setSpecialistRate] = useState(50);
-  const [generalRate, setGeneralRate] = useState(30);
+  const [supervisorRate, setSupervisorRate] = useState(30);
+  const [specialistRate, setSpecialistRate] = useState(20);
+  const [generalRate, setGeneralRate] = useState(15);
   const [hoursWorked, setHoursWorked] = useState(8);
   const [posts4x4, setPosts4x4] = useState(0);
   const [posts4x4Price, setPosts4x4Price] = useState(12);
